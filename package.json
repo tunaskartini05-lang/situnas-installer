@@ -1,1 +1,43 @@
-{"name":"situnas-native","version":"2.8.1","private":true,"main":"main.cjs","scripts":{"prepare:web":"node scripts/prepare.cjs","test":"node scripts/test.cjs","build:win":"npm run prepare:web && electron-builder --win nsis --x64","android:init":"npm run prepare:web && cap add android","ios:init":"npm run prepare:web && cap add ios","mobile:sync":"npm run prepare:web && cap sync"},"devDependencies":{"electron":"^39.0.0","electron-builder":"^26.0.0","@capacitor/cli":"^7.0.0"},"dependencies":{"@capacitor/core":"^7.0.0","@capacitor/android":"^7.0.0","@capacitor/ios":"^7.0.0"},"build":{"appId":"id.sch.tunaskartini.situnas","productName":"SITUNAS","files":["main.cjs","www/**/*"],"win":{"target":"nsis","icon":"source/icons/icon-512.png","artifactName":"SITUNAS-Setup-${version}.${ext}"},"nsis":{"oneClick":false,"perMachine":false,"createDesktopShortcut":true,"createStartMenuShortcut":true}}}
+{
+  "name": "situnas-native",
+  "version": "2.8.2",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "prepare:web": "node scripts/prepare.cjs",
+    "test": "node scripts/test.cjs",
+    "build:win": "npm run prepare:web && electron-builder --win nsis --x64",
+    "android:init": "npm run prepare:web && cap add android",
+    "ios:init": "npm run prepare:web && cap add ios",
+    "mobile:sync": "npm run prepare:web && cap sync"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "@capacitor/cli": "^7.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "build": {
+    "appId": "id.sch.tunaskartini.situnas",
+    "productName": "SITUNAS",
+    "files": [
+      "main.cjs",
+      "www/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "source/icons/icon-512.png",
+      "artifactName": "SITUNAS-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

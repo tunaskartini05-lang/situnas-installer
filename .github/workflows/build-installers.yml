@@ -22,8 +22,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - name: Validate API
@@ -36,21 +36,27 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npm run build:win -- --publish never
+      - name: Checksum Windows installer
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/SITUNAS-Setup-*.exe | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: SITUNAS-Windows-EXE
-          path: dist/SITUNAS-Setup-*.exe
+          path: |
+            dist/SITUNAS-Setup-*.exe
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -65,16 +71,36 @@ jobs:
           npx cap add android
           node scripts/configure-android.cjs
           npx cap sync android
-      - name: Build APK (debug signed, internal testing)
+          node scripts/release-config.cjs
+      - name: Optional developer ownership challenge
+        env:
+          ADI_REGISTRATION_PROPERTIES: ${{ secrets.ADI_REGISTRATION_PROPERTIES }}
+        run: |
+          if [ -n "$ADI_REGISTRATION_PROPERTIES" ]; then
+            mkdir -p android/app/src/main/assets
+            printf '%s\n' "$ADI_REGISTRATION_PROPERTIES" > android/app/src/main/assets/adi-registration.properties
+          fi
+      - name: Build unsigned release APK and bundle
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
-          mkdir -p ../dist
-          cp app/build/outputs/apk/debug/app-debug.apk ../dist/SITUNAS-2.8.1-debug.apk
+          ./gradlew --no-daemon assembleRelease bundleRelease
+      - name: Sign and verify release
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+        run: bash scripts/sign-release.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: SITUNAS-Android-APK
-          path: dist/SITUNAS-2.8.1-debug.apk
+          name: SITUNAS-Android-Release
+          path: |
+            dist/SITUNAS-2.8.2-release.apk
+            dist/SITUNAS-2.8.2-release.aab
+            dist/SITUNAS-public-cert.der
+            dist/CERTIFICATE_SHA256.txt
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14

@@ -9,3 +9,6 @@ ios/
 *.p12
 *.mobileprovision
 source/Code.gs
+*.der
+*keystore*base64*
+SITUNAS-SIGNING-PRIVATE/

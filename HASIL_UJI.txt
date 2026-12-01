@@ -1,6 +1,9 @@
-Pengujian lokal pada Node.js 22.16.0:
-8 assertions konfigurasi dan transformasi API lulus.
-4 assertions patch manifest Android lulus.
-Sintaks main.cjs dan configure-android.cjs lulus.
-YAML berhasil diparse dan dua job ditemukan.
-GitHub Actions remote, compile EXE/APK, signing, instalasi fisik, serta end-to-end API belum dijalankan. Tidak ada endpoint produksi diakses.
+SITUNAS V2.8.2 — Pengujian lokal aktual
+LULUS: 8 assertion konfigurasi API/transformasi, 4 manifest Android, 11 konfigurasi release (23 total).
+LULUS: parsing YAML, dua job Windows/Android, bash syntax.
+LULUS: source/scanner.html identik byte dengan paket SITUNAS_Repo_Dari_Nol.zip.
+LULUS: keytool menghasilkan PKCS12 test sementara, ekspor DER, hitung SHA-256.
+LULUS: jarsigner menandatangani dan memverifikasi JAR contoh (bukan AAB aktual).
+LULUS: signing script menolak secret kosong dan fingerprint salah.
+TIDAK DIUJI: Windows PowerShell key creation script secara langsung, build Gradle APK/AAB, apksigner dan zipalign pada APK aktual, Electron EXE, GitHub Actions cloud, Android Developer Console, pemasangan perangkat, regresi operasional seluruh modul.
+Keystore test tidak disertakan. Key produksi dibuat oleh pemilik lokal. Tidak ada perubahan database atau backend.
