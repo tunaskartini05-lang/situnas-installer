@@ -1,0 +1,6 @@
+Pengujian lokal pada Node.js 22.16.0:
+8 assertions konfigurasi dan transformasi API lulus.
+4 assertions patch manifest Android lulus.
+Sintaks main.cjs dan configure-android.cjs lulus.
+YAML berhasil diparse dan dua job ditemukan.
+GitHub Actions remote, compile EXE/APK, signing, instalasi fisik, serta end-to-end API belum dijalankan. Tidak ada endpoint produksi diakses.

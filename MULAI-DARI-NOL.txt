@@ -1,0 +1,10 @@
+1. Instal Git for Windows dan GitHub CLI: https://git-scm.com/download/win dan https://cli.github.com/
+2. Buka PowerShell pada folder ekstraksi baru. Jalankan gh auth login --hostname github.com --web --git-protocol https
+3. Bila perlu izin workflow, jalankan gh auth refresh --hostname github.com --scopes workflow
+4. Pastikan identitas Git sudah diatur (git config --global user.name dan user.email).
+5. Jalankan powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\BUAT-REPO.ps1
+   Jika file hasil unduhan diblokir, periksa isinya dahulu dan jalankan Unblock-File .\BUAT-REPO.ps1.
+6. Masukkan URL API asli. Script membuat repo private situnas-installer, mengatur variable sebelum push, lalu membuka Actions.
+7. Bila nama repo sudah ada, script berhenti; jangan menghapus repo lama. Jika gagal setelah git init, periksa hasil sebelum menjalankan lagi.
+8. Workflow otomatis berjalan saat push main, atau jalankan manual dari Actions. Unduh artifacts EXE dan APK setelah sukses.
+Catatan: script belum diuji di Windows/GitHub nyata. APK debug, EXE unsigned. Jangan membagikan source internal ke publik.

@@ -1,0 +1,80 @@
+name: Build SITUNAS EXE and APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'source/**'
+      - 'scripts/**'
+      - 'main.cjs'
+      - 'package*.json'
+      - 'capacitor.config.json'
+      - '.github/workflows/build-installers.yml'
+permissions:
+  contents: read
+concurrency:
+  group: situnas-build-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  SITUNAS_API: ${{ vars.SITUNAS_API }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate API
+        run: node -e "require('./scripts/prepare.cjs').validate(process.env.SITUNAS_API || '')"
+      - name: Install dependencies
+        shell: bash
+        run: if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: npm test
+      - name: Build Windows setup
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run build:win -- --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SITUNAS-Windows-EXE
+          path: dist/SITUNAS-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 14
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate API
+        run: node -e "require('./scripts/prepare.cjs').validate(process.env.SITUNAS_API || '')"
+      - name: Install dependencies
+        run: if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: npm test
+      - run: npm run prepare:web
+      - name: Create Android project
+        run: |
+          npx cap add android
+          node scripts/configure-android.cjs
+          npx cap sync android
+      - name: Build APK (debug signed, internal testing)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/SITUNAS-2.8.1-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SITUNAS-Android-APK
+          path: dist/SITUNAS-2.8.1-debug.apk
+          if-no-files-found: error
+          retention-days: 14
