@@ -7,4 +7,4 @@ module.exports={validate,transform};
 
 if(require.main===module)require('./vendor-native7.cjs').bundle(root);
 
-require('./bundle-pdf.cjs');
+if(require.main===module)require('./bundle-pdf.cjs');
