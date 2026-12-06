@@ -1,6 +1,6 @@
 {
   "name": "situnas-native",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
   "main": "main.cjs",
   "scripts": {
@@ -17,6 +17,10 @@
     "@capacitor/cli": "^7.0.0"
   },
   "dependencies": {
+    "html5-qrcode": "2.3.8",
+    "qrcodejs": "1.0.0",
+    "jszip": "3.10.1",
+    "xlsx": "0.18.5",
     "@capacitor/core": "^7.0.0",
     "@capacitor/android": "^7.0.0",
     "@capacitor/ios": "^7.0.0"

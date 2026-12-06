@@ -19,13 +19,13 @@ apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
 aab=android/app/build/outputs/bundle/release/app-release.aab
 [[ -f "$apk" && -f "$aab" ]]
 "$BT/zipalign" -P 16 -f 4 "$apk" "$work/aligned.apk"
-"$BT/apksigner" sign --ks "$work/release.p12" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --out dist/SITUNAS-6.0.0-release.apk "$work/aligned.apk"
-"$BT/apksigner" verify --verbose --print-certs dist/SITUNAS-6.0.0-release.apk | tee "$work/apk-verification.txt"
+"$BT/apksigner" sign --ks "$work/release.p12" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --out dist/SITUNAS-7.0.0-release.apk "$work/aligned.apk"
+"$BT/apksigner" verify --verbose --print-certs dist/SITUNAS-7.0.0-release.apk | tee "$work/apk-verification.txt"
 grep -iF "certificate SHA-256 digest: $actual" "$work/apk-verification.txt" >/dev/null
-"$BT/zipalign" -c -P 16 4 dist/SITUNAS-6.0.0-release.apk
-jarsigner -keystore "$work/release.p12" -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD -signedjar dist/SITUNAS-6.0.0-release.aab "$aab" "$ANDROID_KEY_ALIAS"
-jarsigner -verify dist/SITUNAS-6.0.0-release.aab > "$work/aab-verification.txt"
+"$BT/zipalign" -c -P 16 4 dist/SITUNAS-7.0.0-release.apk
+jarsigner -keystore "$work/release.p12" -storepass:env ANDROID_KEYSTORE_PASSWORD -keypass:env ANDROID_KEY_PASSWORD -signedjar dist/SITUNAS-7.0.0-release.aab "$aab" "$ANDROID_KEY_ALIAS"
+jarsigner -verify dist/SITUNAS-7.0.0-release.aab > "$work/aab-verification.txt"
 grep -F 'jar verified.' "$work/aab-verification.txt" >/dev/null
 cp "$work/cert.der" dist/SITUNAS-public-cert.der
 printf '%s\n' "$actual" > dist/CERTIFICATE_SHA256.txt
-(cd dist && sha256sum SITUNAS-6.0.0-release.apk SITUNAS-6.0.0-release.aab SITUNAS-public-cert.der CERTIFICATE_SHA256.txt > SHA256SUMS.txt)
+(cd dist && sha256sum SITUNAS-7.0.0-release.apk SITUNAS-7.0.0-release.aab SITUNAS-public-cert.der CERTIFICATE_SHA256.txt > SHA256SUMS.txt)
