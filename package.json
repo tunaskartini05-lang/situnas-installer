@@ -1,6 +1,6 @@
 {
   "name": "situnas-native",
-  "version": "8.6.0",
+  "version": "9.0.1",
   "private": true,
   "main": "main.cjs",
   "scripts": {

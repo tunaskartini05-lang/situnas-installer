@@ -4,7 +4,7 @@ const {versionCode,patchGradle}=require('./release-config.cjs');
 assert.equal(require('../capacitor.config.json').appId,'id.sch.tunaskartini.situnas');
 assert.equal(require('../package.json').build.appId,require('../capacitor.config.json').appId);
 assert.equal(versionCode('1','1'),208020101);assert(versionCode('2','1')>versionCode('1','99'));assert(versionCode('1','2')>versionCode('1','1'));assert.throws(()=>versionCode('1','100'));assert.throws(()=>versionCode('x','1'));
-const g='applicationId "id.sch.tunaskartini.situnas"\nversionCode 1\nversionName "1.0"';const pg=patchGradle(g,208020101);assert(pg.includes('versionCode 208020101'));assert(pg.includes('versionName "8.6.0"'));assert.throws(()=>patchGradle(g.replace('id.sch.tunaskartini.situnas','other.id'),1));assert.throws(()=>patchGradle('applicationId "id.sch.tunaskartini.situnas"',1));console.log('11 release configuration assertions passed.');
+const g='applicationId "id.sch.tunaskartini.situnas"\nversionCode 1\nversionName "1.0"';const pg=patchGradle(g,208020101);assert(pg.includes('versionCode 208020101'));assert(pg.includes('versionName "9.0.1"'));assert.throws(()=>patchGradle(g.replace('id.sch.tunaskartini.situnas','other.id'),1));assert.throws(()=>patchGradle('applicationId "id.sch.tunaskartini.situnas"',1));console.log('11 release configuration assertions passed.');
 
 require('./native6-test.cjs');
 
@@ -23,3 +23,5 @@ require('./native84-test.cjs');
 require('./native85-test.cjs');
 
 require('./native86-test.cjs');
+
+require('./native90-library-test.cjs');
