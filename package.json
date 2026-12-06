@@ -1,6 +1,6 @@
 {
   "name": "situnas-native",
-  "version": "8.1.0",
+  "version": "8.6.0",
   "private": true,
   "main": "main.cjs",
   "scripts": {
@@ -17,6 +17,7 @@
     "@capacitor/cli": "^7.0.0"
   },
   "dependencies": {
+    "pdfjs-dist": "4.10.38",
     "html5-qrcode": "2.3.8",
     "qrcodejs": "1.0.0",
     "jszip": "3.10.1",
