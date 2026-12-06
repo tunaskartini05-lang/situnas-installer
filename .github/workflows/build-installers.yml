@@ -97,8 +97,8 @@ jobs:
         with:
           name: SITUNAS-Android-Release
           path: |
-            dist/SITUNAS-7.0.0-release.apk
-            dist/SITUNAS-7.0.0-release.aab
+            dist/SITUNAS-8.0.0-release.apk
+            dist/SITUNAS-8.0.0-release.aab
             dist/SITUNAS-public-cert.der
             dist/CERTIFICATE_SHA256.txt
             dist/SHA256SUMS.txt
